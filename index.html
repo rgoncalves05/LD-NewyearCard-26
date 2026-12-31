@@ -215,6 +215,10 @@ html.xm body.ny .ph{background:#eef0f7}
 .gemcard .word{font-size:clamp(28px,9vw,40px);color:#d6187f}
 @media (prefers-reduced-motion:reduce){#gembox,#gembox *,.spark{animation:none!important}}
 #gembox svg.defs{width:0;height:0}
+/* baú/caixa: o texto só aparece quando o 2027 para no topo; capa só com o botão */
+body.gems #title{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+body.gems.sunup #title{opacity:1;visibility:visible;transition:opacity .8s}
+body.gems #cover>span,body.gems #cover>small{display:none}
 </style></head><body>
 <main id="home">
   <div id="lang" role="group" aria-label="Language"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="fr">FR</button><button data-l="es">ES</button><button data-l="it">IT</button></div>
@@ -741,7 +745,7 @@ box.querySelector('.heap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const 
 box.querySelector('.heap').onclick=e=>{const b=e.target.closest('.gem');if(!b||busy)return;busy=true;current=GEMS.find(v=>v.id===b.dataset.id);const r=b.getBoundingClientRect();b.classList.add('seen');track('gem_'+current.id);
  release(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{busy=false;showCard()},550)};
 /* a caixa surge quando o 2027 termina de subir */
-{const show=()=>box.classList.add('on');const sun=$('#sunrise .sun');
+{const show=()=>{box.classList.add('on');document.body.classList.add('sunup')};const sun=$('#sunrise .sun');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)show();else sun.addEventListener('animationend',show,{once:true})}
 
 /* cartões */
