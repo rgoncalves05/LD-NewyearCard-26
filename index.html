@@ -220,6 +220,16 @@ body.gems #title{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0
 body.gems.sunup #title{opacity:1;visibility:visible;transition:opacity .8s}
 body.gems #cover>span,body.gems #cover>small{display:none}
 body.gems #title{white-space:pre-line;text-wrap:balance}
+/* carta da caixa fechada e cartão da pedra */
+#letter{display:none;width:min(100%,420px);text-align:center;margin:10px auto 0}
+body.gems.sunup:not(.unboxed) #letter{display:block;animation:gemin .9s both}
+#letter p{white-space:pre-line;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:rgba(5,11,36,.66);color:#fff4dc;font-size:16px;line-height:1.42}
+#letter .btn{display:block;margin:0 auto}
+.gemcard .word{text-transform:uppercase}
+.gemcard .gmsg{font-size:18px;line-height:1.4;margin:10px 4px 16px}
+.gemcard .end{border-top:1px solid #d6187f55;padding-top:12px;font-size:15px;line-height:1.45}
+.gemcard .end p{white-space:pre-line;margin:0 0 8px}
+.gemcard .end .greet{margin-top:12px}
 </style></head><body>
 <main id="home">
   <div id="lang" role="group" aria-label="Language"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="fr">FR</button><button data-l="es">ES</button><button data-l="it">IT</button></div>
@@ -596,48 +606,98 @@ if(NY&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(const p of P){p.vx*=1-1.6*dt;p.vy=p.vy*(1-1.6*dt)+70*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=1-p.t/p.life;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,1.9,0,7);x.fill()}};
  requestAnimationFrame(frame)}
 
-/* ===== Ano Novo, 2ª versão: uma caixa de pedras brasileiras lapidadas ===== */
+/* ===== Ano Novo, 2ª versão: uma caixa de pedras com uma palavra para 2027 ===== */
 const L6=(pt,en,de,fr,es,it)=>({pt,en,de,fr,es,it});
 const GEMS=[
- {id:'topaz',cut:'oval',hsl:[27,92,55],name:L6('Topázio Imperial','Imperial Topaz','Imperial-Topas','Topaze impériale','Topacio imperial','Topazio imperiale'),word:L6('Prosperidade','Prosperity','Wohlstand','Prospérité','Prosperidad','Prosperità')},
- {id:'paraiba',cut:'cushion',hsl:[179,88,43],name:L6('Turmalina Paraíba','Paraíba Tourmaline','Paraíba-Turmalin','Tourmaline Paraíba','Turmalina Paraíba','Tormalina Paraíba'),word:L6('Coragem','Courage','Mut','Courage','Valentía','Coraggio')},
- {id:'aqua',cut:'pear',hsl:[197,70,68],name:L6('Água-marinha','Aquamarine','Aquamarin','Aigue-marine','Aguamarina','Acquamarina'),word:L6('Serenidade','Serenity','Gelassenheit','Sérénité','Serenidad','Serenità')},
- {id:'amethyst',cut:'round',hsl:[274,62,50],name:L6('Ametista','Amethyst','Amethyst','Améthyste','Amatista','Ametista'),word:L6('Sabedoria','Wisdom','Weisheit','Sagesse','Sabiduría','Saggezza')},
- {id:'emerald',cut:'emerald',hsl:[148,82,31],name:L6('Esmeralda','Emerald','Smaragd','Émeraude','Esmeralda','Smeraldo'),word:L6('Esperança','Hope','Hoffnung','Espoir','Esperanza','Speranza')},
- {id:'citrine',cut:'trillion',hsl:[46,96,52],name:L6('Citrino','Citrine','Citrin','Citrine','Citrino','Citrino'),word:L6('Alegria','Joy','Freude','Joie','Alegría','Gioia')},
- {id:'pinktourmaline',cut:'heart',hsl:[328,82,48],name:L6('Turmalina Rosa','Pink Tourmaline','Rosa Turmalin','Tourmaline rose','Turmalina rosa','Tormalina rosa'),word:L6('Amor','Love','Liebe','Amour','Amor','Amore')},
- {id:'onyx',cut:'marquise',hsl:[230, 8, 20],name:L6('Ônix','Onyx','Onyx','Onyx','Ónix','Onice'),word:L6('Transformação','Transformation','Wandlung','Transformation','Transformación','Trasformazione')},
- {id:'diamond',cut:'princess',hsl:[212,38,80],name:L6('Diamante','Diamond','Diamant','Diamant','Diamante','Diamante'),word:L6('Luz','Light','Licht','Lumière','Luz','Luce')},
- {id:'verdelite',cut:'emerald',hsl:[122, 60, 36],name:L6('Turmalina Verde','Green Tourmaline','Grüner Turmalin','Tourmaline verte','Turmalina verde','Tormalina verde'),word:L6('Renovação','Renewal','Erneuerung','Renouveau','Renovación','Rinnovamento')},
- {id:'indicolite',cut:'oval',hsl:[210, 75, 38],name:L6('Turmalina Azul','Blue Tourmaline','Blauer Turmalin','Tourmaline bleue','Turmalina azul','Tormalina blu'),word:L6('Confiança','Trust','Vertrauen','Confiance','Confianza','Fiducia')},
- {id:'watermelon',cut:'cushion',hsl:[338, 72, 56],hsl2:[138,52,42],name:L6('Turmalina Melancia','Watermelon Tourmaline','Wassermelonen-Turmalin','Tourmaline melon d’eau','Turmalina sandía','Tormalina anguria'),word:L6('Harmonia','Harmony','Harmonie','Harmonie','Armonía','Armonia')},
- {id:'jasper',cut:'heart',hsl:[8, 58, 42],name:L6('Jaspe','Jasper','Jaspis','Jaspe','Jaspe','Diaspro'),word:L6('Ternura','Tenderness','Zärtlichkeit','Tendresse','Ternura','Tenerezza')},
- {id:'bluetopaz',cut:'pear',hsl:[197, 82, 62],name:L6('Topázio Azul','Blue Topaz','Blauer Topas','Topaze bleue','Topacio azul','Topazio azzurro'),word:L6('Entusiasmo','Enthusiasm','Begeisterung','Enthousiasme','Entusiasmo','Entusiasmo')},
- {id:'carnelian',cut:'marquise',hsl:[16, 86, 50],name:L6('Cornalina','Carnelian','Karneol','Cornaline','Cornalina','Corniola'),word:L6('Paz','Peace','Frieden','Paix','Paz','Pace')},
- {id:'rosequartz',cut:'cabochon',hsl:[345, 70, 78],name:L6('Quartzo Rosa','Rose Quartz','Rosenquarz','Quartz rose','Cuarzo rosa','Quarzo rosa'),word:L6('Gentileza','Kindness','Güte','Gentillesse','Amabilidad','Gentilezza')},
- {id:'smoky',cut:'trillion',hsl:[27, 34, 37],name:L6('Quartzo Fumê','Smoky Quartz','Rauchquarz','Quartz fumé','Cuarzo ahumado','Quarzo fumé'),word:L6('Equilíbrio','Balance','Gleichgewicht','Équilibre','Equilibrio','Equilibrio')},
- {id:'crystal',cut:'princess',hsl:[195, 22, 86],name:L6('Cristal','Rock Crystal','Bergkristall','Cristal de roche','Cristal de roca','Cristallo di rocca'),word:L6('Clareza','Clarity','Klarheit','Clarté','Claridad','Chiarezza')},
- {id:'opal',cut:'cabochon',hsl:[190, 45, 82],fleck:1,name:L6('Opala','Opal','Opal','Opale','Ópalo','Opale'),word:L6('Criatividade','Creativity','Kreativität','Créativité','Creatividad','Creatività')},
- {id:'agate',cut:'cabochon',hsl:[22, 66, 48],bands:1,name:L6('Ágata','Agate','Achat','Agate','Ágata','Agata'),word:L6('Força','Strength','Stärke','Force','Fuerza','Forza')},
- {id:'garnet',cut:'round',hsl:[354, 72, 31],name:L6('Granada','Garnet','Granat','Grenat','Granate','Granato'),word:L6('Paixão','Passion','Leidenschaft','Passion','Pasión','Passione')},
- {id:'sapphire',cut:'cabochon',hsl:[228, 62, 34],name:L6('Safira','Sapphire','Saphir','Saphir','Zafiro','Zaffiro'),word:L6('Verdade','Truth','Wahrheit','Vérité','Verdad','Verità')},
- {id:'bluequartz',cut:'cabochon',hsl:[170, 52, 52],name:L6('Quartzo Azul','Blue Quartz','Blauer Quarz','Quartz bleu','Cuarzo azul','Quarzo azzurro'),word:L6('Liberdade','Freedom','Freiheit','Liberté','Libertad','Libertà')},
- {id:'greenquartz',cut:'oval',hsl:[68, 64, 48],name:L6('Quartzo Verde','Green Quartz','Grüner Quarz','Quartz vert','Cuarzo verde','Quarzo verde'),word:L6('Gratidão','Gratitude','Dankbarkeit','Gratitude','Gratitud','Gratitudine')}];
-const CUTS={cabochon:L6('Lapidação cabochão','Cabochon cut','Cabochonschliff','Taille cabochon','Talla cabujón','Taglio cabochon'),
- oval:L6('Lapidação oval','Oval cut','Ovalschliff','Taille ovale','Talla oval','Taglio ovale'),
- cushion:L6('Lapidação almofada','Cushion cut','Kissenschliff','Taille coussin','Talla cojín','Taglio cuscino'),
- pear:L6('Lapidação gota','Pear cut','Tropfenschliff','Taille poire','Talla pera','Taglio a goccia'),
- round:L6('Lapidação redonda','Round cut','Rundschliff','Taille ronde','Talla redonda','Taglio rotondo'),
- emerald:L6('Lapidação esmeralda','Emerald cut','Smaragdschliff','Taille émeraude','Talla esmeralda','Taglio smeraldo'),
- trillion:L6('Lapidação trilhão','Trillion cut','Trillionschliff','Taille trillion','Talla trillón','Taglio trillion'),
- heart:L6('Lapidação coração','Heart cut','Herzschliff','Taille cœur','Talla corazón','Taglio a cuore'),
- marquise:L6('Lapidação navete','Marquise cut','Navetteschliff','Taille marquise','Talla marquesa','Taglio navette'),
- princess:L6('Lapidação princesa','Princess cut','Prinzessschliff','Taille princesse','Talla princesa','Taglio princess')};
+ {id:'garnet',cut:'round',hsl:[354, 72, 31],heart:'❤️',
+  name:L6('Granada','Garnet','Granat','Grenat','Granate','Granato'),
+  word:L6('Paixão','Passion','Leidenschaft','Passion','Pasión','Passione'),
+  msg:L6('Que você viva intensamente o que ama, e que o seu coração mostre o caminho.','May you feel alive in what you love, and may your heart lead the way.','Mögest du dich lebendig fühlen in dem, was du liebst, und möge dein Herz dir den Weg zeigen.','Que tu te sentes en vie dans ce que tu aimes, et que ton cœur te montre le chemin.','Que vivas intensamente lo que amas, y que tu corazón marque el camino.','Che tu possa vivere intensamente ciò che ami, e che il tuo cuore ti indichi la strada.')},
+ {id:'rosequartz',cut:'heart',hsl:[345, 70, 76],heart:'🩷',
+  name:L6('Quartzo Rosa','Rose Quartz','Rosenquarz','Quartz rose','Cuarzo rosa','Quarzo rosa'),
+  word:L6('Gentileza','Kindness','Güte','Gentillesse','Amabilidad','Gentilezza'),
+  msg:L6('Que você seja gentil primeiro com você, e que a gentileza volte para você.','May you be kind to yourself first, and may kindness come back to you.','Mögest du zuerst gut zu dir selbst sein, und möge die Güte zu dir zurückkehren.','Offre d’abord de la gentillesse à toi-même, et qu’elle te revienne.','Que seas amable primero contigo, y que la amabilidad vuelva a ti.','Che tu sia gentile prima di tutto con te, e che la gentilezza torni a te.')},
+ {id:'watermelon',cut:'cushion',hsl:[338, 72, 56],hsl2:[138,52,42],heart:'💚',
+  name:L6('Turmalina Melancia','Watermelon Tourmaline','Wassermelonen-Turmalin','Tourmaline melon d’eau','Turmalina sandía','Tormalina anguria'),
+  word:L6('Harmonia','Harmony','Harmonie','Harmonie','Armonía','Armonia'),
+  msg:L6('Que o seu coração e a sua mente caminhem juntos, em paz.','May your heart and your mind walk together, in peace.','Mögen dein Herz und dein Verstand gemeinsam gehen, in Frieden.','Que ton cœur et ton esprit avancent ensemble, en paix.','Que tu corazón y tu mente caminen juntos, en paz.','Che il tuo cuore e la tua mente camminino insieme, in pace.')},
+ {id:'aqua',cut:'pear',hsl:[197, 70, 68],heart:'💙',
+  name:L6('Água-marinha','Aquamarine','Aquamarin','Aigue-marine','Aguamarina','Acquamarina'),
+  word:L6('Serenidade','Serenity','Gelassenheit','Sérénité','Serenidad','Serenità'),
+  msg:L6('Que você encontre calma dentro de si, mesmo quando a vida fizer barulho à sua volta.','May you find calm inside you, even when life is loud around you.','Mögest du Ruhe in dir finden, auch wenn das Leben um dich herum laut ist.','Que tu trouves le calme en toi, même quand la vie fait du bruit autour de toi.','Que encuentres calma dentro de ti, incluso cuando la vida haga ruido a tu alrededor.','Che tu possa trovare la calma dentro di te, anche quando intorno la vita fa rumore.')},
+ {id:'citrine',cut:'trillion',hsl:[46, 96, 52],heart:'💛',
+  name:L6('Citrino','Citrine','Citrin','Citrine','Citrino','Citrino'),
+  word:L6('Alegria','Joy','Freude','Joie','Alegría','Gioia'),
+  msg:L6('Que pequenos e belos momentos encontrem você muitas e muitas vezes em 2027.','May small, beautiful moments find you again and again in 2027.','Mögen dich kleine, schöne Momente 2027 immer wieder finden.','Que de petits moments de beauté viennent à toi, encore et encore, en 2027.','Que los pequeños y bellos momentos te encuentren una y otra vez en 2027.','Che piccoli e bellissimi momenti ti raggiungano ancora e ancora nel 2027.')},
+ {id:'amethyst',cut:'round',hsl:[274, 62, 50],heart:'💜',
+  name:L6('Ametista','Amethyst','Amethyst','Améthyste','Amatista','Ametista'),
+  word:L6('Magia','Magic','Magie','Magie','Magia','Magia'),
+  msg:L6('Que a vida surpreenda você de maneiras lindas que você ainda nem imagina.','May life surprise you in beautiful ways you cannot imagine yet.','Möge das Leben dich auf wundervolle Weise überraschen, wie du es dir noch nicht vorstellen kannst.','Que la vie te surprenne de belles façons que tu n’imagines pas encore.','Que la vida te sorprenda de formas hermosas que aún no imaginas.','Che la vita ti sorprenda in modi meravigliosi che ancora non immagini.')},
+ {id:'crystal',cut:'princess',hsl:[195, 22, 86],heart:'🤍',
+  name:L6('Cristal','Clear Crystal','Bergkristall','Cristal de roche','Cristal de roca','Cristallo di rocca'),
+  word:L6('Clareza','Clarity','Klarheit','Clarté','Claridad','Chiarezza'),
+  msg:L6('Que as coisas se tornem claras para você, com suavidade, no tempo delas.','May things become clear for you, gently, in their own time.','Mögen die Dinge für dich klar werden, sanft und zu ihrer Zeit.','Que les choses s’éclaircissent pour toi, en douceur, en leur temps.','Que las cosas se vuelvan claras para ti, con suavidad, a su tiempo.','Che le cose diventino chiare per te, con dolcezza, a suo tempo.')},
+ {id:'onyx',cut:'marquise',hsl:[230, 8, 20],heart:'🖤',
+  name:L6('Ônix Negro','Black Onyx','Schwarzer Onyx','Onyx noir','Ónix negro','Onice nera'),
+  word:L6('Força','Strength','Stärke','Force','Fuerza','Forza'),
+  msg:L6('Que você se lembre de como já é forte, nos dias em que esquecer.','May you remember how strong you already are, on the days you forget.','Mögest du dich an den Tagen, an denen du es vergisst, daran erinnern, wie stark du schon bist.','Les jours où tu l’oublies, souviens-toi de la force que tu as déjà.','Que recuerdes lo fuerte que ya eres, los días en que lo olvides.','Che tu possa ricordare quanto sei già forte, nei giorni in cui lo dimentichi.')},
+ {id:'carnelian',cut:'oval',hsl:[16, 86, 50],heart:'🧡',
+  name:L6('Cornalina','Carnelian','Karneol','Cornaline','Cornalina','Corniola'),
+  word:L6('Coragem','Courage','Mut','Courage','Valentía','Coraggio'),
+  msg:L6('Que você confie um pouco mais em você e sinta apoio no caminho.','May you trust yourself a little more, and feel supported as you go.','Mögest du dir ein wenig mehr vertrauen und dich auf deinem Weg getragen fühlen.','Fais-toi un peu plus confiance, et sens le soutien en chemin.','Que confíes un poco más en ti y sientas apoyo en el camino.','Che tu possa fidarti un po’ di più di te e sentire sostegno lungo il cammino.')},
+ {id:'emerald',cut:'emerald',hsl:[148, 82, 31],heart:'💚',
+  name:L6('Esmeralda','Emerald','Smaragd','Émeraude','Esmeralda','Smeraldo'),
+  word:L6('Crescimento','Growth','Wachstum','Croissance','Crecimiento','Crescita'),
+  msg:L6('Que você cresça no seu próprio ritmo, como a natureza. Sem pressa.','May you grow at your own pace, like nature does. No rush.','Mögest du in deinem eigenen Tempo wachsen, wie die Natur. Ohne Eile.','Grandis à ton rythme, comme la nature. Sans te presser.','Que crezcas a tu propio ritmo, como la naturaleza. Sin prisa.','Che tu possa crescere con il tuo ritmo, come fa la natura. Senza fretta.')},
+ {id:'turquoise',cut:'cabochon',hsl:[176, 68, 48],heart:'🩵',
+  name:L6('Turquesa','Turquoise','Türkis','Turquoise','Turquesa','Turchese'),
+  word:L6('Liberdade','Freedom','Freiheit','Liberté','Libertad','Libertà'),
+  msg:L6('Que você se sinta leve e livre para ser exatamente quem é.','May you feel light and free to be exactly who you are.','Mögest du dich leicht und frei fühlen, genau so zu sein, wie du bist.','Que la légèreté et la liberté d’être exactement toi t’accompagnent.','Que sientas ligereza y libertad para ser exactamente quien eres.','Che tu possa sentire la leggerezza e la libertà di essere esattamente chi sei.')},
+ {id:'lapis',cut:'cabochon',hsl:[224, 72, 36],heart:'💙',
+  name:L6('Lápis-lazúli','Lapis Lazuli','Lapislazuli','Lapis-lazuli','Lapislázuli','Lapislazzuli'),
+  word:L6('Sabedoria','Wisdom','Weisheit','Sagesse','Sabiduría','Saggezza'),
+  msg:L6('Que você escute a sua voz interior. Ela já sabe.','May you listen to your inner voice. It already knows.','Mögest du auf deine innere Stimme hören. Sie weiß es schon.','Écoute ta voix intérieure. Elle sait déjà.','Que escuches tu voz interior. Ella ya lo sabe.','Che tu possa ascoltare la tua voce interiore. Lei sa già.')},
+ {id:'rhodonite',cut:'cabochon',hsl:[350, 58, 56],bands:1,heart:'🩷',
+  name:L6('Rodonita','Rhodonite','Rhodonit','Rhodonite','Rodonita','Rodonite'),
+  word:L6('Amor','Love','Liebe','Amour','Amor','Amore'),
+  msg:L6('Que o amor encontre você de muitas formas, e que você o sinta profundamente.','May love find you in many forms, and may you feel it deeply.','Möge die Liebe dich in vielen Formen finden, und mögest du sie tief spüren.','Que l’amour te trouve sous mille formes, et que tu le ressentes profondément.','Que el amor te encuentre de muchas formas, y que lo sientas profundamente.','Che l’amore ti trovi in molte forme, e che tu lo senta nel profondo.')},
+ {id:'amber',cut:'oval',hsl:[36, 92, 50],heart:'💛',
+  name:L6('Âmbar','Amber','Bernstein','Ambre','Ámbar','Ambra'),
+  word:L6('Luz','Light','Licht','Lumière','Luz','Luce'),
+  msg:L6('Que a sua luz brilhe e aqueça as pessoas ao seu redor.','May your light shine, and may it warm the people around you.','Möge dein Licht leuchten und die Menschen um dich herum wärmen.','Que ta lumière brille et réchauffe ceux qui t’entourent.','Que tu luz brille y dé calor a las personas que te rodean.','Che la tua luce risplenda e scaldi le persone intorno a te.')},
+ {id:'moonstone',cut:'cabochon',hsl:[220, 32, 87],heart:'🤍',
+  name:L6('Pedra da Lua','Moonstone','Mondstein','Pierre de lune','Piedra de luna','Pietra di luna'),
+  word:L6('Recomeço','New Beginning','Neuanfang','Nouveau départ','Nuevo comienzo','Nuovo inizio'),
+  msg:L6('Que 2027 abra um novo capítulo para você, suave e cheio de esperança.','May 2027 open a new chapter for you, soft and full of hope.','Möge 2027 ein neues Kapitel für dich öffnen, sanft und voller Hoffnung.','Que 2027 t’ouvre un nouveau chapitre, tout en douceur et plein d’espoir.','Que 2027 abra para ti un nuevo capítulo, suave y lleno de esperanza.','Che il 2027 apra per te un nuovo capitolo, dolce e pieno di speranza.')},
+ {id:'jade',cut:'cabochon',hsl:[140, 42, 48],heart:'💚',
+  name:L6('Jade','Jade','Jade','Jade','Jade','Giada'),
+  word:L6('Sorte','Luck','Glück','Chance','Suerte','Fortuna'),
+  msg:L6('Que a boa sorte caminhe ao seu lado, discretamente, o ano inteiro.','May good fortune walk beside you, quietly, all year long.','Möge das Glück dich leise begleiten, das ganze Jahr.','Que la chance marche à tes côtés, discrètement, toute l’année.','Que la buena fortuna camine a tu lado, en silencio, todo el año.','Che la buona sorte cammini al tuo fianco, silenziosa, tutto l’anno.')},
+ {id:'ruby',cut:'cushion',hsl:[345, 85, 42],heart:'❤️',
+  name:L6('Rubi','Ruby','Rubin','Rubis','Rubí','Rubino'),
+  word:L6('Vitalidade','Vitality','Vitalität','Vitalité','Vitalidad','Vitalità'),
+  msg:L6('Que não lhe faltem energia, saúde e vida.','May you feel full of energy, health, and life.','Mögest du dich voller Energie, Gesundheit und Leben fühlen.','Que l’énergie, la santé et la vie ne te manquent jamais.','Que no te falten energía, salud y vida.','Che non ti manchino energia, salute e vita.')},
+ {id:'lavender',cut:'oval',hsl:[268, 46, 72],heart:'💜',
+  name:L6('Quartzo Lavanda','Lavender Quartz','Lavendelquarz','Quartz lavande','Cuarzo lavanda','Quarzo lavanda'),
+  word:L6('Paz','Peace','Frieden','Paix','Paz','Pace'),
+  msg:L6('Que a paz more na sua casa, na sua mente e no seu coração.','May peace live in your home, in your mind, and in your heart.','Möge Frieden in deinem Zuhause, in deinen Gedanken und in deinem Herzen wohnen.','Que la paix habite ta maison, ton esprit et ton cœur.','Que la paz viva en tu casa, en tu mente y en tu corazón.','Che la pace abiti nella tua casa, nella tua mente e nel tuo cuore.')},
+ {id:'sunstone',cut:'trillion',hsl:[24, 86, 55],heart:'🧡',
+  name:L6('Pedra do Sol','Sunstone','Sonnenstein','Pierre de soleil','Piedra del sol','Pietra del sole'),
+  word:L6('Confiança','Confidence','Selbstvertrauen','Confiance','Confianza','Fiducia'),
+  msg:L6('Que você acredite em você como os outros já acreditam.','May you believe in yourself the way others already believe in you.','Mögest du so an dich glauben, wie andere es schon tun.','Crois en toi comme d’autres croient déjà en toi.','Que creas en ti como otros ya creen en ti.','Che tu possa credere in te come gli altri già credono in te.')},
+ {id:'angelite',cut:'cabochon',hsl:[208, 52, 73],heart:'🩵',
+  name:L6('Angelita','Angelite','Angelit','Angélite','Angelita','Angelite'),
+  word:L6('Conexão','Connection','Verbundenheit','Connexion','Conexión','Connessione'),
+  msg:L6('Que você sinta conexão com você, com os outros e com algo maior.','May you feel connected, to yourself, to others, and to something greater.','Mögest du dich verbunden fühlen, mit dir selbst, mit anderen und mit etwas Größerem.','Sens le lien avec toi-même, aux autres et à quelque chose de plus grand.','Que sientas conexión contigo, con los demás y con algo más grande.','Che tu possa sentire un legame con te, con gli altri e con qualcosa di più grande.')}];
 const G_UI={
- title:L6('Clique na caixa para abrir.','Click on the box to open it.','Klicke auf die Schachtel, um sie zu öffnen.','Clique sur la boîte pour l’ouvrir.','Haz clic en la caja para abrirla.','Clicca sulla scatola per aprirla.'),
- pick:L6('Qual pedra vai inspirar o seu 2027?\nEscolha uma e descubra!','Which stone will inspire your 2027?\nChoose one and find out!','Welcher Stein wird dein 2027 inspirieren?\nWähle einen und finde es heraus!','Quelle pierre inspirera ton 2027 ?\nChoisis-en une et découvre !','¿Qué piedra inspirará tu 2027?\n¡Elige una y descúbrelo!','Quale pietra ispirerà il tuo 2027?\nScegline una e scoprilo!'),
+ title:L6('Uma Caixa de Surpresas para 2027','A Box of Surprises for 2027','Eine Überraschungsbox für 2027','Une boîte à surprises pour 2027','Una caja de sorpresas para 2027','Una scatola di sorprese per il 2027'),
+ letter:L6('Fiz esta caixinha para você.\nDentro há pedras coloridas, e cada uma traz uma palavra.\nUma palavra para levar com você em 2027, no bolso, no coração, no celular.\nNão existe escolha certa.\nÉ só abrir a caixa e escolher a pedra que chamar você.\nQue a palavra que você encontrar seja exatamente a que você precisa ouvir.\nCom amor,\nLuciana','I made this little box for you.\nInside are colorful stones, and each one carries a word.\nA word to carry with you in 2027, in your pocket, in your heart, on your phone.\nThere is no right choice.\nJust open the box, and choose the stone that calls you.\nMay the word you find be exactly what you need to hear.\nWith love,\nLuciana','Ich habe diese kleine Box für dich gemacht.\nDarin liegen bunte Steine, und jeder trägt ein Wort.\nEin Wort, das dich 2027 begleitet: in der Tasche, im Herzen, auf dem Handy.\nEs gibt keine falsche Wahl.\nÖffne einfach die Box und wähle den Stein, der dich ruft.\nMöge das Wort, das du findest, genau das sein, was du hören musst.\nAlles Liebe,\nLuciana','J’ai fait cette petite boîte pour toi.\nÀ l’intérieur, des pierres de couleur, et chacune porte un mot.\nUn mot à emporter en 2027, dans ta poche, dans ton cœur, sur ton téléphone.\nIl n’y a pas de bon choix.\nOuvre simplement la boîte et choisis la pierre qui t’appelle.\nQue le mot que tu trouveras soit exactement celui que tu as besoin d’entendre.\nAvec amour,\nLuciana','He hecho esta cajita para ti.\nDentro hay piedras de colores, y cada una lleva una palabra.\nUna palabra para llevar contigo en 2027, en el bolsillo, en el corazón, en el móvil.\nNo hay una elección correcta.\nSolo abre la caja y elige la piedra que te llame.\nQue la palabra que encuentres sea justo la que necesitas oír.\nCon cariño,\nLuciana','Ho preparato questa piccola scatola per te.\nDentro ci sono pietre colorate, e ognuna porta una parola.\nUna parola da portare con te nel 2027, in tasca, nel cuore, sul telefono.\nNon esiste una scelta giusta.\nApri la scatola e scegli la pietra che ti chiama.\nChe la parola che troverai sia proprio quella che hai bisogno di sentire.\nCon affetto,\nLuciana'),
+ tap:L6('Toque para abrir a caixa','Tap to open the box','Tippe, um die Box zu öffnen','Touche pour ouvrir la boîte','Toca para abrir la caja','Tocca per aprire la scatola'),
+ pick:L6('Feche os olhos por um momento, se quiser.\nPense em 2027.\n\nAgora escolha a sua pedra.','Close your eyes for a moment, if you wish.\nThink of 2027.\n\nNow choose your stone.','Schließe für einen Moment die Augen, wenn du magst.\nDenk an 2027.\n\nWähle jetzt deinen Stein.','Ferme les yeux un instant, si tu veux.\nPense à 2027.\n\nChoisis maintenant ta pierre.','Cierra los ojos un momento, si quieres.\nPiensa en 2027.\n\nAhora elige tu piedra.','Chiudi gli occhi per un momento, se vuoi.\nPensa al 2027.\n\nOra scegli la tua pietra.'),
+ carry:L6('Esta é a sua palavra para levar em 2027.','This is your word to carry in 2027.','Das ist dein Wort für 2027.','Voici ton mot à emporter en 2027.','Esta es tu palabra para llevar en 2027.','Questa è la tua parola da portare nel 2027.'),
+ keep:L6('Guarde-a com você. Faça uma captura de tela, se quiser.\nE se alguém veio à sua mente ao ler, você pode compartilhar a caixa com essa pessoa.','Keep it close. Screenshot it, if you wish.\nAnd if someone came to your mind while reading this, you can share the box with them.','Behalte es bei dir. Mach einen Screenshot, wenn du magst.\nUnd wenn dir beim Lesen jemand in den Sinn kam, kannst du die Box mit dieser Person teilen.','Garde-le près de toi. Fais une capture d’écran, si tu veux.\nEt si quelqu’un t’est venu à l’esprit en lisant, tu peux partager la boîte avec cette personne.','Guárdala cerca. Haz una captura, si quieres.\nY si alguien te vino a la mente al leer esto, puedes compartir la caja con esa persona.','Tienila con te. Fai uno screenshot, se vuoi.\nE se leggendo ti è venuto in mente qualcuno, puoi condividere la scatola con questa persona.'),
+ hny:L6('Feliz Ano Novo','Happy New Year','Frohes neues Jahr','Bonne année','Feliz Año Nuevo','Felice Anno Nuovo'),
  box:L6('Abrir a caixa','Open the box','Schachtel öffnen','Ouvrir la boîte','Abrir la caja','Apri la scatola'),
- your:L6('Sua palavra para 2027','Your word for 2027','Dein Wort für 2027','Ton mot pour 2027','Tu palabra para 2027','La tua parola per il 2027'),
  again:L6('Clicar em outra pedra','Click another stone','Auf einen anderen Stein klicken','Cliquer sur une autre pierre','Clic en otra piedra','Clicca un’altra pietra')};
 
 /* formas das lapidações: 16 pontos em volta do centro (8 na esmeralda) */
@@ -692,8 +752,8 @@ const pts=a=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ');
 const poly=(a,fill,more)=>`<polygon points="${pts(a)}" fill="${fill}" ${more||''}/>`;
 /* gira a tampa em torno da dobradiça de trás */
 const turn=(d,y,t)=>{const u=100-d,c=Math.cos(t),n=Math.sin(t);return[100-(u*c-y*n),u*n+y*c]};
-/* 24 pedras em 4 fileiras, do fundo para a frente */
-const SPOTS=(()=>{const R=rnd(5),out=[];[[82,20],[58,21],[34,22],[10,23]].forEach(([d,r],row)=>{for(let i=0;i<6;i++){const[X,Y]=P(24+i*38+(row%2?-7:9)+(R()-.5)*5,8+d*.35+(R()-.5)*5,d);out.push([X,Y,r,(R()-.5)*44])}});return out})();
+/* 20 pedras em 4 fileiras, do fundo para a frente */
+const SPOTS=(()=>{const R=rnd(5),out=[];[[82,23],[58,24],[34,25],[10,26]].forEach(([d,r],row)=>{for(let i=0;i<5;i++){const[X,Y]=P(30+i*46+(row%2?-6:12)+(R()-.5)*5,8+d*.35+(R()-.5)*5,d);out.push([X,Y,r,(R()-.5)*40])}});return out})();
 /* mistura as cores: as pedras saem da lista alternadas pelo baú */
 const ORD=GEMS.map((_,i)=>GEMS[(i*7+3)%GEMS.length]);
 const gemsSVG=ORD.map((g,i)=>{const[x,y,r,a]=SPOTS[i];return`<g class="gem" data-id="${g.id}" tabindex="0" role="button" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="3" cy="${r*.75}" rx="${r*.85}" ry="${r*.32}" fill="#000" opacity=".45"/>
@@ -728,12 +788,15 @@ function openLid(done,from=0){if(matchMedia('(prefers-reduced-motion: reduce)').
  const t0=performance.now(),step=now=>{const p=from+(1-from)*Math.max(0,Math.min(1,(now-t0)/(1500*(1-from))));setLid(p);p<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)}
 Object.entries({pt:'Clique para continuar',en:'Click to continue',de:'Klicke, um fortzufahren',fr:'Clique pour continuer',es:'Haz clic para continuar',it:'Clicca per continuare'}).forEach(([l,t])=>UI[l].open=t);
 {const o=document.querySelector('#cover .open');if(o)o.textContent=T().open}
-const gemLabels=()=>{$('#title').textContent=G_UI.title[lang];if(boxOpen)$('#title').textContent=G_UI.pick[lang];
+const letter=document.createElement('div');letter.id='letter';letter.innerHTML='<p></p><button type="button" class="btn p"></button>';stage.before(letter);
+const gemLabels=()=>{$('#title').textContent=(boxOpen?G_UI.pick:G_UI.title)[lang];
+ letter.querySelector('p').textContent=G_UI.letter[lang];letter.querySelector('button').textContent=G_UI.tap[lang];
  box.querySelector('.closed').setAttribute('aria-label',G_UI.box[lang]);box.querySelectorAll('.gem').forEach(b=>{const g=GEMS.find(v=>v.id===b.dataset.id);b.setAttribute('aria-label',g.name[lang])})};
 const baseSetLang=setLang;setLang=l=>{baseSetLang(l);gemLabels()};gemLabels();setLang(lang);
 /* abre com um clique ou puxando a tampa para cima pela esfera */
 {const c=box.querySelector('.closed');let y0=null,pull=0,opened=false;
  const open_=from=>{if(opened)return;opened=true;c.disabled=true;box.classList.add('opening');track('box_open');
+  document.body.classList.add('unboxed');window.scrollTo({top:0,behavior:'smooth'});
   openLid(()=>{c.hidden=true;box.classList.add('open');boxOpen=true;gemLabels()},from)};
  c.onpointerdown=e=>{if(opened)return;y0=e.clientY;pull=0;box.classList.add('opening');c.setPointerCapture(e.pointerId)};
  c.onpointermove=e=>{if(y0===null||opened)return;pull=Math.max(0,y0-e.clientY);const p=Math.min(.45,pull/300);
@@ -741,7 +804,8 @@ const baseSetLang=setLang;setLang=l=>{baseSetLang(l);gemLabels()};gemLabels();se
  c.onpointerup=()=>{if(y0===null||opened)return;y0=null;const p=Math.min(.45,pull/300);
   if(pull>40){open_(1-Math.sqrt(1-p))}else if(pull>8){setLid(0);box.classList.remove('opening')}};
  c.onpointercancel=()=>{if(opened)return;y0=null;pull=0;setLid(0);box.classList.remove('opening')};
- c.onclick=()=>{if(pull>8){pull=0;return}open_(0)}}
+ c.onclick=()=>{if(pull>8){pull=0;return}open_(0)};
+ letter.querySelector('button').onclick=()=>open_(0)}
 box.querySelector('.heap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.gem');if(b){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}};
 box.querySelector('.heap').onclick=e=>{const b=e.target.closest('.gem');if(!b||busy)return;busy=true;current=GEMS.find(v=>v.id===b.dataset.id);const r=b.getBoundingClientRect();b.classList.add('seen');track('gem_'+current.id);
  release(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{busy=false;showCard()},550)};
@@ -751,7 +815,8 @@ box.querySelector('.heap').onclick=e=>{const b=e.target.closest('.gem');if(!b||b
 
 /* cartões */
 showCard=()=>{view='card';const g=current;
- open(`<div class="card gemcard"><div class="stage">${gemSVG(g,'big')}</div><div class="cb"><div class="greet">${C().greet}</div><div class="name">${g.name[lang]}</div><div class="yw">${G_UI.your[lang]}</div><div class="word">${g.word[lang]}</div></div></div>
+ open(`<div class="card gemcard"><div class="stage">${gemSVG(g,'big')}</div><div class="cb"><div class="name">${g.heart} ${g.name[lang]}</div><div class="word">${g.word[lang]}</div><p class="gmsg">${g.msg[lang]}</p>
+ <div class="end"><p><b>${G_UI.carry[lang]}</b></p><p>${G_UI.keep[lang]}</p><div class="greet">${G_UI.hny[lang]}</div><div class="who">Luciana Diniz</div></div></div></div>
  <div class="btns"><button class="btn p" data-a="again">${G_UI.again[lang]}</button><button class="btn" data-a="form">${T().create}</button></div>`)};
 showForm=()=>{view='form';const old=window.vals||{};
  open(`<h2>${T().create}</h2><form id="f"><label for="n">${T().your}</label><input type="text" id="n" maxlength="28" autocomplete="given-name" value="${esc(old.n||'')}">
@@ -760,12 +825,15 @@ showForm=()=>{view='form';const old=window.vals||{};
 actions.form=()=>showForm();
 render=(W,H)=>{const g=current,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),k=W/1080,h=H/k,story=h>1700;x.scale(k,k);dawn(x,h);
  x.strokeStyle='#d6187f';x.lineWidth=14;x.strokeRect(36,36,1008,h-72);x.lineWidth=2;x.strokeRect(54,54,972,h-108);x.textAlign='center';
- const line=(t,y,col,size,style,font)=>{x.fillStyle=col;fit(x,t,900,size,style);if(font)x.font=font;x.fillText(t,540,y)};
- line(C().greet,story?200:140,'#ffe3a0',story?84:68,'italic 500');
- const r=story?340:250,cy=story?650:450;canvasGem(x,g,540,cy,r);
- let y=cy+r+(story?150:100);const n=(window.vals||{}).n;
- if(n){line(n,y,'#ffffff',54,'500');y+=story?90:70}
- line(g.name[lang],y,'#ffffff',66,'600');y+=story?130:100;
- line(G_UI.your[lang],y,'#ffe3a0',42,'500');y+=story?120:100;line(g.word[lang],y,'#ffd469',story?128:104,'600');
+ const line=(t,y,col,size,style)=>{x.fillStyle=col;fit(x,t,900,size,style);x.fillText(t,540,y)};
+ const para=(t,y,col,size,style,lh)=>{x.fillStyle=col;x.font=`${style} ${size}px LD, sans-serif`;wrap(x,t,880).forEach(l=>{x.fillText(l,540,y);y+=lh});return y};
+ line(G_UI.hny[lang],story?190:142,'#ffe3a0',story?84:66,'italic 500');
+ const r=story?290:205,cy=story?560:395;canvasGem(x,g,540,cy,r);
+ let y=cy+r+(story?110:80);const n=(window.vals||{}).n;
+ if(n){line(n,y,'#ffffff',50,'500');y+=story?80:62}
+ line(g.name[lang],y,'#ffffff',54,'600');y+=story?140:108;
+ line(g.word[lang].toUpperCase(),y,'#ffd469',story?104:84,'600');y+=story?105:78;
+ y=para(g.msg[lang],y,'#ffffff',story?46:38,'500',story?62:50);
+ para(G_UI.carry[lang],y+(story?34:18),'#ffe3a0',story?38:32,'italic 500',story?50:42);
  line(T().sign,h-(story?150:118),'#ffe3a0',44,'500');line('Happy New Year!',h-(story?98:76),'#ffe3a0',30,'600');return c};
 </script></body></html>
